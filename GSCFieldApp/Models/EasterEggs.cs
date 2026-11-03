@@ -15,7 +15,7 @@ namespace GSCFieldApp.Models
         private bool _mosquitoMoving = true;
         private double _previousMagnitude = 0.0;
         private Image _mosquitoImage = null;
-        //private Random rand = new Random();
+        private static Random rand = new Random();
 
         public EasterEggs() { }
 
@@ -28,10 +28,9 @@ namespace GSCFieldApp.Models
         public async Task ShowMosquito(Grid inParentPanel, int r = 0)
         {
             //Get initial random number for showing or not the mosquito (4% chances)
-            Random random = new Random(DateTime.Now.Millisecond * DateTime.Now.Year / (DateTime.Now.Second + 1));
             if (r == 0)
             {
-                r = random.Next(0, 100);
+                r = rand.Next(0, 100);
             }
 
             int mosquitoCount = 1; //random.Next(1, 3);
@@ -44,8 +43,8 @@ namespace GSCFieldApp.Models
                     //Set initial location, within form/grid area
                     int X = 0;
                     int Y = 0;
-                    X = ((int)(random.Next(0, Convert.ToInt16(inParentPanel.Window.Width))));
-                    Y = ((int)(random.Next(0, Convert.ToInt16(inParentPanel.Window.Height))));
+                    X = ((int)(rand.Next(0, Convert.ToInt16(inParentPanel.Window.Width))));
+                    Y = ((int)(rand.Next(0, Convert.ToInt16(inParentPanel.Window.Height))));
 
                     //Create mosquito image
                     ImageSource mosquitoSourceImage = ImageSource.FromFile("mosquito.png");
@@ -53,8 +52,7 @@ namespace GSCFieldApp.Models
                     {
                         TranslationX = X,
                         TranslationY = Y,
-                        AnchorX = X,
-                        AnchorY = Y,
+
                         Source = mosquitoSourceImage,
                         HeightRequest = 60,
                         WidthRequest = 60,
@@ -77,7 +75,7 @@ namespace GSCFieldApp.Models
                     {
                         Accelerometer.Start(SensorSpeed.Game);
                     }
-                    
+
                     //Add to grid and force refresh
                     inParentPanel.Children.Add(_mosquitoImage);
                     inParentPanel.InvalidateMeasure();
@@ -102,8 +100,8 @@ namespace GSCFieldApp.Models
         {
             //Calculate magnitude of change from a possible slap
             double changeMagnitude = Math.Sqrt(
-                Math.Pow(e.Reading.Acceleration.X, 2) + 
-                Math.Pow(e.Reading.Acceleration.Y, 2) + 
+                Math.Pow(e.Reading.Acceleration.X, 2) +
+                Math.Pow(e.Reading.Acceleration.Y, 2) +
                 Math.Pow(e.Reading.Acceleration.Z, 2));
 
             double magnitudeDifference = Math.Abs(changeMagnitude - _previousMagnitude);
@@ -126,34 +124,34 @@ namespace GSCFieldApp.Models
         {
             try
             {
-                double x = image.AnchorX;
-                double y = image.AnchorY;
-                double vx = 0.0;
-                double vy = 0.0;
+                int x = (int)image.AnchorX;
+                int y = (int)image.AnchorY;
+                int vx = 0;
+                int vy = 0;
 
                 //path variance
-                Random randPath = new Random(DateTime.Now.Millisecond * DateTime.Now.Year / (DateTime.Now.Second + 2));
-                int thetaDegree = randPath.Next(1, 360);
-                int xs = randPath.Next(-10, 10);
+                int thetaDegree = rand.Next(1, 360);
+                int xs = rand.Next(-10, 10);
                 while (xs == 0)
                 {
-                    xs = randPath.Next(-10, 10);
+                    xs = rand.Next(-10, 10);
                 }
-                int ys = randPath.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
+                int ys = rand.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
                 while (ys == 0 || ys == xs)
                 {
-                    ys = randPath.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
+                    ys = rand.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
                 }
 
-                vx = (Math.Cos(thetaDegree * Math.PI / 180) * xs);
-                vy = (Math.Sin(thetaDegree * Math.PI / 180) * ys);
-
-                //double x = image.X;
-                //double y = image.Y;
-
-                //path variance
-                //double vx = randPath.Next(-5, 5);
-                //double vy = vx - 1.0;
+                vx = (int)(Math.Cos(thetaDegree * Math.PI / 180) * xs);
+                vy = (int)(Math.Sin(thetaDegree * Math.PI / 180) * ys);
+                if (vx == 0)
+                {
+                    vx = 4;
+                }
+                if (vy == 0)
+                {
+                    vy = 3;
+                }
 
                 // Adjust these limits to match your screen/container size
                 double maxX = width - image.Width;
@@ -200,17 +198,10 @@ namespace GSCFieldApp.Models
         {
             if (_mosquitoMoving)
             {
-                Random randomRotation = new Random(DateTime.Now.Millisecond * DateTime.Now.Year / (DateTime.Now.Second + 3));
                 //Make it stop moving
                 _mosquitoMoving = false;
-                _mosquitoImage.Source = ImageSource.FromFile("mosquito_b.png"); 
-                _mosquitoImage.Rotation = randomRotation.Next(0, 360);
-
-                //Stop accel.
-                if (Accelerometer.IsSupported && Accelerometer.IsMonitoring)
-                {
-                    Accelerometer.Stop();
-                }
+                _mosquitoImage.Source = ImageSource.FromFile("mosquito_b.png");
+                _mosquitoImage.Rotation = rand.Next(0, 360);
 
             }
         }
