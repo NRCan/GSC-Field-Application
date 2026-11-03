@@ -15,6 +15,7 @@ namespace GSCFieldApp.Models
         private bool _mosquitoMoving = true;
         private double _previousMagnitude = 0.0;
         private Image _mosquitoImage = null;
+        //private Random rand = new Random();
 
         public EasterEggs() { }
 
@@ -52,12 +53,14 @@ namespace GSCFieldApp.Models
                     {
                         TranslationX = X,
                         TranslationY = Y,
+                        AnchorX = X,
+                        AnchorY = Y,
                         Source = mosquitoSourceImage,
                         HeightRequest = 60,
                         WidthRequest = 60,
                         IsVisible = true,
-                        ZIndex=10000,
-                        Opacity=1.0,
+                        ZIndex = 10000,
+                        Opacity = 1.0,
                     };
 
                     //Add a tap event so user can tap it to make it stop moving around
@@ -121,43 +124,72 @@ namespace GSCFieldApp.Models
         /// <returns></returns>
         private async Task MoveImage(Image image, double width, double height)
         {
-            Random rand = new Random();
-            double x = image.X;
-            double y = image.Y;
-
-            //path variance
-            double vx = rand.Next(-5,5);
-            double vy = vx - 1.0;
-
-            // Adjust these limits to match your screen/container size
-            double maxX = width - image.Width;
-            double maxY = height - image.Height;
-
-            while (_mosquitoMoving)
+            try
             {
+                double x = image.AnchorX;
+                double y = image.AnchorY;
+                double vx = 0.0;
+                double vy = 0.0;
 
-                //Calculate move
-                x += vx;
-                y += vy;
-
-                //make sure it bounces back in
-                if (x < -maxX || x > maxX)
+                //path variance
+                Random randPath = new Random(DateTime.Now.Millisecond * DateTime.Now.Year / (DateTime.Now.Second + 2));
+                int thetaDegree = randPath.Next(1, 360);
+                int xs = randPath.Next(-10, 10);
+                while (xs == 0)
                 {
-                    vx = -vx;
+                    xs = randPath.Next(-10, 10);
                 }
-                if (y < -maxY || y > maxY)
+                int ys = randPath.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
+                while (ys == 0 || ys == xs)
                 {
-                    vy = -vy;
+                    ys = randPath.Next(-Math.Abs(xs - 1), Math.Abs(xs - 1));
                 }
-                    
-                //Set new placement
-                image.TranslationX = x;
-                image.TranslationY = y;
 
-                //Slow down a bit the movement
-                await Task.Delay(15); 
+                vx = (Math.Cos(thetaDegree * Math.PI / 180) * xs);
+                vy = (Math.Sin(thetaDegree * Math.PI / 180) * ys);
 
+                //double x = image.X;
+                //double y = image.Y;
+
+                //path variance
+                //double vx = randPath.Next(-5, 5);
+                //double vy = vx - 1.0;
+
+                // Adjust these limits to match your screen/container size
+                double maxX = width - image.Width;
+                double maxY = height - image.Height;
+
+                while (_mosquitoMoving)
+                {
+
+                    //Calculate move
+                    x += vx;
+                    y += vy;
+
+                    //make sure it bounces back in
+                    if (x < -maxX || x > maxX)
+                    {
+                        vx = -vx;
+                    }
+                    if (y < -maxY || y > maxY)
+                    {
+                        vy = -vy;
+                    }
+
+                    //Set new placement
+                    image.TranslationX = x;
+                    image.TranslationY = y;
+
+                    //Slow down a bit the movement
+                    await Task.Delay(15);
+
+                }
             }
+            catch (Exception)
+            {
+                StopMosquito();
+            }
+
         }
 
         /// <summary>
@@ -168,12 +200,11 @@ namespace GSCFieldApp.Models
         {
             if (_mosquitoMoving)
             {
-                Random rand = new Random();
-
+                Random randomRotation = new Random(DateTime.Now.Millisecond * DateTime.Now.Year / (DateTime.Now.Second + 3));
                 //Make it stop moving
                 _mosquitoMoving = false;
                 _mosquitoImage.Source = ImageSource.FromFile("mosquito_b.png"); 
-                _mosquitoImage.Rotation = rand.Next(0, 360);
+                _mosquitoImage.Rotation = randomRotation.Next(0, 360);
 
                 //Stop accel.
                 if (Accelerometer.IsSupported && Accelerometer.IsMonitoring)

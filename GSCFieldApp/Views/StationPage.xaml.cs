@@ -41,4 +41,22 @@ public partial class StationPage : ContentPage
         await ee.ShowMosquito(this.StationMainGrid); //Default 4% changes of hitting the easter egg
     }
 
+    /// <summary>
+    /// Back door for easter egg.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void StationPageSinceLastStationText_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (e != null & e.NewTextValue != string.Empty)
+        {
+            if (e.NewTextValue.ToLower().Contains("mosquito") || 
+                e.NewTextValue.ToLower().Contains("maringouin") || 
+                e.NewTextValue.ToLower().Contains("moustique"))
+            {
+                EasterEggs ee = new EasterEggs();
+                await ee.ShowMosquito(this.StationMainGrid, 42); //Default 4% changes of hitting the easter egg
+            }
+        }
+    }
 }

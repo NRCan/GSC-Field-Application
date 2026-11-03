@@ -151,8 +151,8 @@
                                         Text="{Binding Model.StationNote, Mode=TwoWay}"
                                         Style="{StaticResource FieldAppEditorNotes}"/>
                             <Label Text="{local:Localize StationPageNotesSLS}" Style="{StaticResource FieldAppEntryTitle}" IsVisible="{Binding Model.IsWaypoint, Mode=TwoWay, Converter={StaticResource ReverseBool}}"/>
-                            <Editor Placeholder="{local:Localize StationPageSLSPlaceholder}" IsVisible="{Binding Model.IsWaypoint, Mode=TwoWay, Converter={StaticResource ReverseBool}}"
-                                        Text="{Binding Model.StationSLSNotes,Mode=TwoWay}"
+                            <Editor x:Name="StationPageSinceLastStationText" Placeholder="{local:Localize StationPageSLSPlaceholder}" IsVisible="{Binding Model.IsWaypoint, Mode=TwoWay, Converter={StaticResource ReverseBool}}"
+                                        Text="{Binding Model.StationSLSNotes,Mode=TwoWay}" TextChanged="StationPageSinceLastStationText_TextChanged"
                                         Style="{StaticResource FieldAppEditorNotes}"/>
                         </VerticalStackLayout>
 
