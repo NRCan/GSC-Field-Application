@@ -52,39 +52,59 @@
     <Color x:Key="FieldObservationColor" >#0067B3</Color>
     <Color x:Key="FieldObservationColorLight" >#3485C3</Color>
 
-    <Color x:Key="FieldEarthMaterialColor">#724F2F</Color>
-    <Color x:Key="FieldEarthMaterialColorLight">#8E7359</Color>
+    <!--<Color x:Key="FieldEarthMaterialColor">#724F2F</Color>
+    <Color x:Key="FieldEarthMaterialColorLight">#8E7359</Color>-->
+    <Color x:Key="FieldEarthMaterialColor">#5a3b2f</Color>
+    <Color x:Key="FieldEarthMaterialColorLight">#5a3b2f</Color>
+    
+    <!--<Color x:Key="FieldSampleColor">#EB8C10</Color>
+    <Color x:Key="FieldSampleColorLight">#EFA440</Color>-->
+    <Color x:Key="FieldSampleColor">#d48717</Color>
+    <Color x:Key="FieldSampleColorLight">#d48717</Color>
+    
+    <!--<Color x:Key="FieldStationColor">#E74856</Color>-->
+    <!--<Color x:Key="FieldStationColorLight">#EB6C78</Color>-->
+    <Color x:Key="FieldStationColor">#b7410e</Color>
+    <Color x:Key="FieldStationColorLight">#b7410e</Color>
 
-    <Color x:Key="FieldSampleColor">#EB8C10</Color>
-    <Color x:Key="FieldSampleColorLight">#EFA440</Color>
-
-    <Color x:Key="FieldStationColor">#E74856</Color>
-    <Color x:Key="FieldStationColorLight">#EB6C78</Color>
-
-    <Color x:Key="FieldPhotoColor">#881798</Color>
-    <Color x:Key="FieldPhotoColorLight">#AC5CB6</Color>
-
-    <Color x:Key="FieldStrucColor">#018574</Color>
-    <Color x:Key="FieldStrucColorLight">#339D90</Color>
-
-    <Color x:Key="FieldMineralColor">#E3008C</Color>
-    <Color x:Key="FieldMineralColorLight">#E934A4</Color>
-
-    <Color x:Key="FieldPflowColor">#00B7C3</Color>
-    <Color x:Key="FieldPflowColorLight">#34C5CF</Color>
-
-    <Color x:Key="FieldFossilColor">#767676</Color>
-    <Color x:Key="FieldFossilColorLight">#929292</Color>
-
+    <!--<Color x:Key="FieldPhotoColor">#881798</Color>
+    <Color x:Key="FieldPhotoColorLight">#AC5CB6</Color>-->
+    <Color x:Key="FieldPhotoColor">#B22955</Color>
+    <Color x:Key="FieldPhotoColorLight">#B22955</Color>
+    
+    <!--<Color x:Key="FieldStrucColor">#018574</Color>
+    <Color x:Key="FieldStrucColorLight">#339D90</Color>-->
+    <Color x:Key="FieldStrucColor">#606E30</Color>
+    <Color x:Key="FieldStrucColorLight">#606E30</Color>
+    
+    <!--<Color x:Key="FieldMineralColor">#E3008C</Color>
+    <Color x:Key="FieldMineralColorLight">#E934A4</Color>-->
+    <Color x:Key="FieldMineralColor">#A54B72</Color>
+    <Color x:Key="FieldMineralColorLight">#A54B72</Color>
+    
+    <!--<Color x:Key="FieldPflowColor">#00B7C3</Color>
+    <Color x:Key="FieldPflowColorLight">#34C5CF</Color>-->
+    <Color x:Key="FieldPflowColor">#4C806C</Color>
+    <Color x:Key="FieldPflowColorLight">#4C806C</Color>
+    
+    <!--<Color x:Key="FieldFossilColor">#767676</Color>
+    <Color x:Key="FieldFossilColorLight">#929292</Color>-->
+    <Color x:Key="FieldFossilColor">#e2ca8a</Color>
+    <Color x:Key="FieldFossilColorLight">#e2ca8a</Color>
+    
     <Color x:Key="FieldMineralAlterationColor">#647C64</Color>
     <Color x:Key="FieldMineralAlterationColorLight">#849684</Color>
 
-    <Color x:Key="FieldEnvironmentColor">#99cc00</Color>
-    <Color x:Key="FieldEnvironmentColorLight">#bfff00</Color>
-
-    <Color x:Key="FieldDrillColor">#439ee2</Color>
-    <Color x:Key="FieldDrillColorLight">#8EC4ED</Color>
-
+    <!--<Color x:Key="FieldEnvironmentColor">#99cc00</Color>
+    <Color x:Key="FieldEnvironmentColorLight">#bfff00</Color>-->
+    <Color x:Key="FieldEnvironmentColor">#B1D89B</Color>
+    <Color x:Key="FieldEnvironmentColorLight">#B1D89B</Color>
+    
+    <!--<Color x:Key="FieldDrillColor">#439ee2</Color>
+    <Color x:Key="FieldDrillColorLight">#8EC4ED</Color>-->
+    <Color x:Key="FieldDrillColor">#A39D90</Color>
+    <Color x:Key="FieldDrillColorLight">#A39D90</Color>
+    
     <Color x:Key="FieldLinework">#005b49</Color>
     <Color x:Key="FieldLineworkLight">#327b6d</Color>
 
@@ -96,6 +116,8 @@
 
     <Color x:Key="FieldAppMappingLocationColor">#1A73E8</Color>
     <Color x:Key="FieldAppMappingLocationSaturatedColor">#033dfc</Color>
+
+    <Color x:Key="GSCBlue">#0038a7</Color>
 
     <!--Custom Field color brushes-->
     <SolidColorBrush x:Key="CustomColorBrush" Color="{StaticResource Primary}" />
